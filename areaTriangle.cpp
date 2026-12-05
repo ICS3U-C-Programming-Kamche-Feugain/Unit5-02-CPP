@@ -6,9 +6,9 @@
 // to use a function
 #include <iostream>
 
-void CaculateArea(int height, int base) {
+void CalculateArea(float height, float base) {
     // Calculate area
-    int area;
+    float area;
 
     // Calculate the area of the user input
     area = 0.5 * base * height;
@@ -19,16 +19,25 @@ void CaculateArea(int height, int base) {
 
 int main() {
     // this function gets the base and height
-    int height;
-    int base;
+    float height;
+    float base;
 
-    // this function just calls other function and ask the user input
-    std::cout << "Enter the height of a triangle (cm): ";
-    std::cin >> height;
-    std::cout << "Enter the base of a triangle (cm): ";
-    std::cin >> base;
-    std::cout << std::endl;
+    try {
+        // this function just calls other function and ask the user input
+        std::cout << "Enter the height of a triangle (cm): ";
+        std::cin >> height;
+        std::cout << "Enter the base of a triangle (cm): ";
+        std::cin >> base;
+        std::cout << std::endl;
 
-    // call function
-    CaculateArea(height, base);
-}
+        if (height > 0 && base > 0) {
+            // call function
+            CalculateArea(height, base);
+        } else {
+            std::cout << "Base and height should be"
+                         " positive numbers." << std::endl;
+        }
+    } catch(std::invalid_argument) {
+        std::cout << "This input is an invalid input."
+                     "Please enter numbers." << std::endl;
+    }
